@@ -304,28 +304,28 @@ export default function Services() {
           if (nextImg) {
             gsap.fromTo(
               nextImg,
-              { clipPath: "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)" },
+              { x: "8%" },
               {
-                clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+                x: "0%",
                 ease: "none",
                 scrollTrigger: {
-                  trigger: nextPanel, start: "top 100%", end: "top top", scrub: 0.8,
+                  trigger: nextPanel, start: "top 100%", end: "top top", scrub: true,
                 },
               }
             );
           }
 
           gsap.to(content, {
-            x: isRTL ? 28 : -28, opacity: 0, ease: "none",
+            x: isRTL ? 20 : -20, opacity: 0, ease: "none",
             scrollTrigger: {
-              trigger: nextPanel, start: "top 80%", end: "top 30%", scrub: 0.8,
+              trigger: nextPanel, start: "top 80%", end: "top 40%", scrub: true,
             },
           });
 
           gsap.to(img, {
-            opacity: 0.55, ease: "none",
+            opacity: 0.6, ease: "none",
             scrollTrigger: {
-              trigger: nextPanel, start: "top 100%", end: "top top", scrub: 1.2,
+              trigger: nextPanel, start: "top 100%", end: "top top", scrub: true,
             },
           });
         }

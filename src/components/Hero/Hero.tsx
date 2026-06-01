@@ -195,34 +195,24 @@ export default function Hero() {
 
       // ── Scroll effects ──
       gsap.to(bgRef.current, {
-        yPercent: 12, ease: "none",
-        scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "50% top", scrub: 1.6 },
+        yPercent: 10, ease: "none",
+        scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "50% top", scrub: true },
       });
 
       gsap.to([textRef.current, hudRef.current], {
-        opacity: 0, y: -30, scale: 0.95, ease: "power2.in",
-        scrollTrigger: { trigger: sectionRef.current, start: "45% top", end: "70% top", scrub: 1 },
+        opacity: 0, y: -20, ease: "none",
+        scrollTrigger: { trigger: sectionRef.current, start: "40% top", end: "65% top", scrub: true },
       });
 
-      // Zoom tunnel — camera enters the scene
+      // Exit zoom — scale only, no blur (blur is very expensive per-frame)
       gsap.to(bgRef.current, {
-        scale: 6, filter: "blur(28px)", ease: "power3.in",
-        scrollTrigger: { trigger: sectionRef.current, start: "55% top", end: "bottom top", scrub: 1.2 },
+        scale: 1.5, ease: "none",
+        scrollTrigger: { trigger: sectionRef.current, start: "50% top", end: "bottom top", scrub: true },
       });
 
       gsap.to(vigRef.current, {
-        opacity: 1, backgroundColor: "rgba(0,0,0,0.85)", ease: "power2.in",
-        scrollTrigger: { trigger: sectionRef.current, start: "60% top", end: "bottom top", scrub: 1 },
-      });
-
-      const caObj = { val: 0 };
-      gsap.to(caObj, {
-        val: 1, ease: "power2.in",
-        scrollTrigger: {
-          trigger: sectionRef.current, start: "55% top", end: "bottom top", scrub: 1,
-          onUpdate: () => document.documentElement.style.setProperty("--ca", String(caObj.val)),
-          onLeave:  () => document.documentElement.style.setProperty("--ca", "0"),
-        },
+        opacity: 1, backgroundColor: "rgba(0,0,0,0.9)", ease: "none",
+        scrollTrigger: { trigger: sectionRef.current, start: "55% top", end: "bottom top", scrub: true },
       });
     }, sectionRef);
 
