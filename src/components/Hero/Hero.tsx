@@ -196,23 +196,18 @@ export default function Hero() {
       // ── Scroll effects ──
       gsap.to(bgRef.current, {
         yPercent: 10, ease: "none",
-        scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "50% top", scrub: true },
+        scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "50% top", scrub: 0.4 },
       });
 
       gsap.to([textRef.current, hudRef.current], {
         opacity: 0, y: -20, ease: "none",
-        scrollTrigger: { trigger: sectionRef.current, start: "40% top", end: "65% top", scrub: true },
+        scrollTrigger: { trigger: sectionRef.current, start: "40% top", end: "65% top", scrub: 0.4 },
       });
 
-      // Exit zoom — scale only, no blur (blur is very expensive per-frame)
-      gsap.to(bgRef.current, {
-        scale: 1.5, ease: "none",
-        scrollTrigger: { trigger: sectionRef.current, start: "50% top", end: "bottom top", scrub: true },
-      });
-
+      // Exit — fade bg to black, no scale/blur (avoids expensive per-frame repaint)
       gsap.to(vigRef.current, {
-        opacity: 1, backgroundColor: "rgba(0,0,0,0.9)", ease: "none",
-        scrollTrigger: { trigger: sectionRef.current, start: "55% top", end: "bottom top", scrub: true },
+        opacity: 1, backgroundColor: "rgba(0,0,0,1)", ease: "none",
+        scrollTrigger: { trigger: sectionRef.current, start: "50% top", end: "90% top", scrub: 0.4 },
       });
     }, sectionRef);
 

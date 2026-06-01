@@ -224,18 +224,14 @@ export default function Services() {
 
         gsap.set(img, { scale: 1, opacity: 1, filter: "none", clipPath: "none" });
 
-        // ── Iris open on first panel ──
+        // ── First panel: simple fade-in from black ──
         if (i === 0) {
-          gsap.set(panel, { clipPath: "circle(0% at 50% 50%)" });
+          gsap.set(panel, { opacity: 0 });
           ScrollTrigger.create({
             trigger: panel,
-            start: "top top",
+            start: "top 95%",
             once: true,
-            onEnter: () => {
-              document.documentElement.style.setProperty("--ca", "1");
-              setTimeout(() => document.documentElement.style.setProperty("--ca", "0"), 80);
-              gsap.to(panel, { clipPath: "circle(150% at 50% 50%)", duration: 1.3, ease: "power2.inOut" });
-            },
+            onEnter: () => gsap.to(panel, { opacity: 1, duration: 0.4, ease: "power2.out" }),
           });
         }
 
@@ -309,7 +305,7 @@ export default function Services() {
                 x: "0%",
                 ease: "none",
                 scrollTrigger: {
-                  trigger: nextPanel, start: "top 100%", end: "top top", scrub: true,
+                  trigger: nextPanel, start: "top 100%", end: "top top", scrub: 0.3,
                 },
               }
             );
@@ -318,14 +314,14 @@ export default function Services() {
           gsap.to(content, {
             x: isRTL ? 20 : -20, opacity: 0, ease: "none",
             scrollTrigger: {
-              trigger: nextPanel, start: "top 80%", end: "top 40%", scrub: true,
+              trigger: nextPanel, start: "top 80%", end: "top 40%", scrub: 0.3,
             },
           });
 
           gsap.to(img, {
             opacity: 0.6, ease: "none",
             scrollTrigger: {
-              trigger: nextPanel, start: "top 100%", end: "top top", scrub: true,
+              trigger: nextPanel, start: "top 100%", end: "top top", scrub: 0.3,
             },
           });
         }
