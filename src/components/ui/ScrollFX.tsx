@@ -23,14 +23,9 @@ export default function ScrollFX() {
         const intensity = Math.min(velocity / 60, 1);
         document.documentElement.style.setProperty("--ca", `${intensity}`);
 
-        // Subtle page skew on fast scroll
-        const skew = Math.sign(newY - (lastY - (newY - lastY))) * Math.min(velocity * 0.015, 0.4);
-        gsap.to("main", { skewY: skew, duration: 0.3, ease: "power2.out", overwrite: true });
-
         clearTimeout(resetTimer);
         resetTimer = setTimeout(() => {
           document.documentElement.style.setProperty("--ca", "0");
-          gsap.to("main", { skewY: 0, duration: 0.6, ease: "elastic.out(1,0.4)", overwrite: true });
         }, 80);
 
         ticking = false;
