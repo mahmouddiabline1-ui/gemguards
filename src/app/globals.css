@@ -1,26 +1,369 @@
 @import "tailwindcss";
 
+@theme {
+  --color-black: #0a0a0a;
+  --color-gunmetal: #1c1c1e;
+  --color-steel: #2a2a2a;
+  --color-gold: #c9a84c;
+  --color-gold-dim: #8a6f2e;
+  --color-white: #f5f5f5;
+  --color-cctv-blue: #1e3a5f;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --gold: #c9a84c;
+  --gold-dim: #8a6f2e;
+  --gunmetal: #1c1c1e;
+  --steel: #2a2a2a;
+  --cctv-blue: #1e3a5f;
+  --ca: 0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: #0a0a0a;
+  overflow-x: hidden;
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0a0a0a;
+  color: #f5f5f5;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #c9a84c; }
+
+/* ── Animations ── */
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10%       { transform: translate(-2%, -3%); }
+  20%       { transform: translate(3%, 2%); }
+  30%       { transform: translate(-3%, 3%); }
+  40%       { transform: translate(3%, -2%); }
+  50%       { transform: translate(-2%, 4%); }
+  60%       { transform: translate(2%, -4%); }
+  70%       { transform: translate(4%, 1%); }
+  80%       { transform: translate(-4%, -2%); }
+  90%       { transform: translate(2%, 2%); }
+}
+
+@keyframes scanmove {
+  0%   { top: -5px; }
+  100% { top: 100vh; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); opacity: 1; }
+  91%           { transform: translate(-4px, 2px); opacity: 0.8; clip-path: inset(20% 0 30% 0); }
+  93%           { transform: translate(4px, -2px); opacity: 0.8; clip-path: inset(60% 0 10% 0); }
+  95%           { transform: translate(-2px, 3px); opacity: 0.9; clip-path: inset(40% 0 50% 0); }
+  97%           { transform: translate(2px, -1px); opacity: 1;   clip-path: inset(0 0 0 0); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes counter-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ── Utility ── */
+
+.font-heading {
+  font-family: var(--font-bebas), 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-arabic-heading {
+  font-family: var(--font-cairo), 'Cairo', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.text-gold       { color: var(--gold); }
+.border-gold     { border-color: var(--gold); }
+.bg-gunmetal     { background-color: var(--gunmetal); }
+
+.grain-overlay {
+  position: fixed;
+  inset: -200%;
+  width: 400%;
+  height: 400%;
+  opacity: 0.04;
+  pointer-events: none;
+  animation: grain 7s steps(1) infinite;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scan-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(201, 168, 76, 0.15) 30%,
+    rgba(201, 168, 76, 0.4) 50%,
+    rgba(201, 168, 76, 0.15) 70%,
+    transparent 100%
+  );
+  animation: scanmove 5s linear infinite;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+.cctv-overlay {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.04) 2px,
+    rgba(0,0,0,0.04) 4px
+  );
+  pointer-events: none;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  /* GSAP manages transform — no CSS transform here */
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(201, 168, 76, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  /* GSAP manages transform — no CSS transform here */
+}
+
+.clip-reveal {
+  clip-path: inset(0 100% 0 0);
+}
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.glow-gold {
+  box-shadow: 0 0 30px rgba(201, 168, 76, 0.2),
+              0 0 60px rgba(201, 168, 76, 0.08);
+}
+
+.gradient-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+/* ── Post-processing layer ─────────────────────────── */
+
+/* Fixed vignette always-on */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 45%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  pointer-events: none;
+  z-index: 9996;
+}
+
+/* Chromatic aberration overlay — strength driven by --ca */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9995;
+  mix-blend-mode: screen;
+  opacity: calc(var(--ca, 0) * 0.18);
+  background:
+    linear-gradient(to right, rgba(255,0,80,0.4) 0%, transparent 40%),
+    linear-gradient(to left, rgba(0,120,255,0.4) 0%, transparent 40%);
+  transition: opacity 0.12s ease;
+}
+
+/* ── Breathing gold glow on interactive elements ── */
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+  50%       { box-shadow: 0 0 20px 4px rgba(201,168,76,0.18); }
+}
+
+a[data-cursor]:hover,
+button[data-cursor]:hover {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+/* ── Clip-path reveal initial state ── */
+.section-clip-hidden {
+  clip-path: inset(6% 1.5% 0% 1.5%);
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+/* ── Text blur-in animation ── */
+@keyframes blur-in {
+  from { filter: blur(12px); opacity: 0; transform: translateY(20px); }
+  to   { filter: blur(0px);  opacity: 1; transform: translateY(0); }
+}
+
+.blur-in {
+  animation: blur-in 0.9s ease-out forwards;
+}
+
+/* ── Gold elements get a subtle text-shadow glow ── */
+.text-gold {
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(201,168,76,0.25), 0 0 60px rgba(201,168,76,0.08);
+}
+
+/* ── Smooth will-change for animated layers ── */
+.hero-parallax-layer {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* ── Section transition divider ── */
+.section-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(201,168,76,0.2) 30%,
+    rgba(201,168,76,0.5) 50%,
+    rgba(201,168,76,0.2) 70%,
+    transparent 100%
+  );
+  overflow: visible;
+}
+
+.section-divider::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  font-size: 0.5rem;
+  opacity: 0.5;
+  animation: radar-sweep 8s linear infinite;
+}
+
+/* ── TV / CRT effects ──────────────────────────────── */
+
+/* Channel number flash animation */
+@keyframes ch-flash {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* CRT horizontal scan animation */
+@keyframes crt-scan {
+  0%   { top: -5%; }
+  100% { top: 105%; }
+}
+
+/* RGB channel split on image (TV distortion) */
+.crt-rgb {
+  position: relative;
+}
+.crt-rgb::before,
+.crt-rgb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.crt-rgb::before {
+  left: -2px;
+  filter: hue-rotate(-90deg) brightness(0.5);
+}
+.crt-rgb::after {
+  left: 2px;
+  filter: hue-rotate(90deg) brightness(0.5);
+}
+
+/* TV static noise class (added during flip) */
+.tv-flipping main {
+  filter: url(#ca-filter);
+}
+
+@keyframes tv-compress {
+  from { transform: scaleY(1); filter: brightness(1) saturate(1); }
+  to   { transform: scaleY(0.0); filter: brightness(3) saturate(0); }
+}
+
+@keyframes tv-expand {
+  from { transform: scaleY(0.0); filter: brightness(3) saturate(0); }
+  to   { transform: scaleY(1); filter: brightness(1) saturate(1); }
+}
+
+/* ── Transition flash overlay ── */
+.transition-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
 }
